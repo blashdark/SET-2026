@@ -6,8 +6,11 @@
     "test": "node --test --test-concurrency=1 test/"
   },
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^5.3.0",
-    "mongodb": "^7.7.0"
+    "mongodb": "^7.7.0",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0"
   },
   "devDependencies": {
     "mongodb-memory-server": "^11.3.0"
