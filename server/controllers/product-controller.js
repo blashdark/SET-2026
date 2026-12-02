@@ -1,3 +1,4 @@
+const { unlink } = require('node:fs/promises');
 const productRepository = require('../repositories/product-repository');
 
 function bodyError(body) {
@@ -109,4 +110,13 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { list, count, getById, create, update, changeStock, remove };
+async function updateImage(req, res) {
+  const product = await productRepository.update(req.params.id, { imageUrl: `/uploads/${req.file.filename}` });
+  if (!product) {
+    await unlink(req.file.path);
+    return res.status(404).json({ message: 'Không có product này' });
+  }
+  res.status(200).json(product);
+}
+
+module.exports = { list, count, getById, create, update, changeStock, remove, updateImage };
