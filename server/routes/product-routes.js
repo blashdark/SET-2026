@@ -5,8 +5,8 @@ const requireToken = require('../middlewares/require-token');
 const router = express.Router();
 
 router.get('/', productController.list);
-router.get('/:id', productController.getById);
 router.get('/count', productController.count);
+router.get('/:id', productController.getById);
 router.post('/', requireToken, productController.create);
 router.patch('/:id', requireToken, productController.update);
 router.patch('/:id/stock', requireToken, productController.changeStock);
