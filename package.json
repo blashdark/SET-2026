@@ -1,0 +1,21 @@
+{
+  "name": "be-express-js16",
+  "private": true,
+  "scripts": {
+    "db": "node db.js",
+    "test": "node --test --test-concurrency=1 test/"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^7.7.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^11.3.0"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "version": "6.0.26",
+      "disablePostinstall": "1"
+    }
+  }
+}
