@@ -7,6 +7,6 @@ const router = express.Router();
 router.use(requireToken);
 
 router.post('/', orderController.create);
-router.get('/orders/:id', orderController.getById);
+router.get('/:id', orderController.getById);
 
 module.exports = router;
